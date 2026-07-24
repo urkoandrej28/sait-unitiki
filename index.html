@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Купить билет на автобус: цена билета, расписание автобусов</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-blue-original">
+
+    <!-- ШАПКА САЙТА С БУРГЕРОМ -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <!-- Кнопка вызова меню -->
+                <button id="menu-toggle" class="burger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="logo">
+                    <div class="logo-icon">U</div>
+                    <span class="logo-text">Unitiki</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-contacts">
+                    <a href="tel:88004443451" class="phone-link">8 (800) 444-34-51</a>
+                    <span class="work-time">Круглосуточно</span>
+                </div>
+                <button class="login-btn">Войти</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ВСПЛЫВАЮЩАЯ ПАНЕЛЬ НАВИГАЦИИ (SIDEBAR) -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <nav id="sidebar" class="sidebar-nav">
+        <div class="sidebar-header">
+            <h3>Меню</h3>
+            <button id="sidebar-close" class="close-btn">✕</button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#">📋 Расписание</a></li>
+            <li><a href="#">🛡️ Страхование</a></li>
+            <li><a href="#">👥 Пассажирам</a></li>
+            <li><a href="#">💼 Партнерам</a></li>
+            <li><a href="#">📞 Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- СЕКЦИЯ С ПОИСКОМ -->
+    <section class="search-section">
+        <div class="search-container">
+            <h1 class="search-title">Билеты на автобус</h1>
+
+            <div class="search-form">
+                <div class="input-wrapper border-right">
+                    <span class="input-icon">📍</span>
+                    <input type="text" id="input-from" value="Оренбург" placeholder="Пункт отправления">
+                </div>
+
+                <button id="btn-reverse" class="reverse-btn">🔄</button>
+
+                <div class="input-wrapper border-right">
+                    <span class="input-icon">🏁</span>
+                    <input type="text" id="input-to" placeholder="Пункт прибытия">
+                </div>
+
+                <div class="input-wrapper">
+                    <span class="input-icon">📅</span>
+                    <input type="text" value="24.07.2026">
+                </div>
+
+                <button class="submit-btn">Найти билеты</button>
+            </div>
+
+            <div class="quick-links">
+                <button class="link-btn">Сегодня</button>
+                <button class="link-btn">Завтра</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОРИГИНАЛЬНЫЙ БЛОК БИЛЕТОВ (СЛАЙДЕРЫ ДАТ) -->
+        <!-- ОСНОВНОЙ КОНТЕНТ С ЦЕНАМИ -->
+    <main class="main-content">
+        <div class="content-container">
+
+            <h2 class="modern-subtitle">Популярные направления из Оренбурга</h2>
+
+            <div class="routes-list">
+
+                <!-- 1. РЕЙС: КАЗАНЬ (Зеленый только 22 июл — 3248 ₽) -->
+                <div class="route-card">
+                    <div class="route-info">
+                        <div class="route-towns">
+                            <span>Оренбург</span>
+                            <span class="arrow">→</span>
+                            <span class="destination">Казань</span>
+                        </div>
+                        <p class="min-price">от 3 248 руб.</p>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="date-cell"><span class="d-date">20 июл</span><span class="d-price">4998 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">21 июл</span><span class="d-price">4998 ₽</span></div>
+                        <div class="date-cell cheapest"><span class="d-date">22 июл</span><span class="d-price">3248 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">23 июл</span><span class="d-price">4998 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">24 июл</span><span class="d-price">4366 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">25 июл</span><span class="d-price">4998 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">26 июл</span><span class="d-price">4060 ₽</span></div>
+                    </div>
+                </div>
+
+                <!-- 2. РЕЙС: УФА (Зеленый только 24 и 25 июл — 2240 ₽) -->
+                <div class="route-card">
+                    <div class="route-info">
+                        <div class="route-towns">
+                            <span>Оренбург</span>
+                            <span class="arrow">→</span>
+                            <span class="destination">Уфа</span>
+                        </div>
+                        <p class="min-price">от 2 240 руб.</p>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="date-cell"><span class="d-date">20 июл</span><span class="d-price">2500 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">21 июл</span><span class="d-price">2500 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">22 июл</span><span class="d-price">2500 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">23 июл</span><span class="d-price">2500 ₽</span></div>
+                        <div class="date-cell cheapest"><span class="d-date">24 июл</span><span class="d-price">2240 ₽</span></div>
+                        <div class="date-cell cheapest"><span class="d-date">25 июл</span><span class="d-price">2240 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">26 июл</span><span class="d-price">2500 ₽</span></div>
+                    </div>
+                </div>
+
+                <!-- 3. РЕЙС: НАБЕРЕЖНЫЕ ЧЕЛНЫ (Все дни по 5264 ₽ — подсветим первый день как базовый) -->
+                <div class="route-card">
+                    <div class="route-info">
+                        <div class="route-towns">
+                            <span>Оренбург</span>
+                            <span class="arrow">→</span>
+                            <span class="destination">Наб. Челны</span>
+                        </div>
+                        <p class="min-price">от 5 264 руб.</p>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="date-cell cheapest"><span class="d-date">20 июл</span><span class="d-price">5264 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">21 июл</span><span class="d-price">5264 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">22 июл</span><span class="d-price">5264 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">23 июл</span><span class="d-price">5264 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">24 июл</span><span class="d-price">5264 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">25 июл</span><span class="d-price">5264 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">26 июл</span><span class="d-price">5264 ₽</span></div>
+                    </div>
+                </div>
+
+                <!-- 4. РЕЙС: ДОНЕЦК (Все дни по одной цене — подсветим первый день) -->
+                <div class="route-card">
+                    <div class="route-info">
+                        <div class="route-towns">
+                            <span>Оренбург</span>
+                            <span class="arrow">→</span>
+                            <span class="destination">Донецк</span>
+                        </div>
+                        <p class="min-price">от 20 160 руб.</p>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="date-cell cheapest"><span class="d-date">20 июл</span><span class="d-price">20160 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">21 июл</span><span class="d-price">20160 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">22 июл</span><span class="d-price">20160 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">23 июл</span><span class="d-price">20160 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">24 июл</span><span class="d-price">20160 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">25 июл</span><span class="d-price">20160 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">26 июл</span><span class="d-price">20160 ₽</span></div>
+                    </div>
+                </div>
+
+                <!-- 5. РЕЙС: САМАРА (Все дни по одной цене — подсветим первый день) -->
+                <div class="route-card">
+                    <div class="route-info">
+                        <div class="route-towns">
+                            <span>Оренбург</span>
+                            <span class="arrow">→</span>
+                            <span class="destination">Самара</span>
+                        </div>
+                        <p class="min-price">от 3 639 руб.</p>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="date-cell cheapest"><span class="d-date">20 июл</span><span class="d-price">3639 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">21 июл</span><span class="d-price">3639 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">22 июл</span><span class="d-price">3639 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">23 июл</span><span class="d-price">3639 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">24 июл</span><span class="d-price">3639 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">25 июл</span><span class="d-price">3639 ₽</span></div>
+                        <div class="date-cell"><span class="d-date">26 июл</span><span class="d-price">3639 ₽</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ИНСТРУКЦИЯ (ОСТАЕТСЯ ТЕМНОЙ ДЛЯ КОНТРАСТА) -->
+            <section class="instructions-section">
+                <h2 class="modern-subtitle" style="font-size: 18px; font-weight: 900; color: #ffffff; margin-top: 32px; margin-bottom: 16px;">Как купить билет на автобус</h2>
+                <div class="instructions-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">🔍</div>
+                        <h3 class="step-title">Посмотрите расписание</h3>
+                        <p class="step-text">Выберите пункт отправления, назначения и дату вашей поездки.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">🚌</div>
+                        <h3 class="step-title">Выберите рейс</h3>
+                        <p class="step-text">Сравните цены на билеты, места и точное время отправления.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">💳</div>
+                        <h3 class="step-title">Купите билет</h3>
+                        <p class="step-text">Введите данные пассажиров, безопасно оплатите и распечатайте бланки.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">04</div>
+                        <div class="step-icon">✨</div>
+                        <h3 class="step-title">Все готово!</h3>
+                        <p class="step-text">После завершения поездки оставьте отзыв — это улучшит наш сервис.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <section class="redesign-section">
+  <div class="container">
+
+    <!-- Блок Приложения + Отзыв (Объединили для экономии места) -->
+    <div class="promo-grid">
+      <div class="app-card">
+        <h2>Дарим 50 ₽ за установку</h2>
+        <p>Билеты в приложении всегда дешевле и под рукой.</p>
+        <div class="store-buttons">
+          <a href="#" class="store-btn">App Store</a>
+          <a href="#" class="store-btn">Google Play</a>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <span class="user-name">Iryna Zbarzhevetska</span>
+          <div class="stars">⭐⭐⭐⭐⭐ 5.0</div>
+        </div>
+        <p class="review-text">«Покупала билеты первый раз из Казани до Москвы. Понравился сервис. Очень все удобно...»</p>
+      </div>
+    </div>
+
+    <!-- Блок Прессы (Сделали современной аккуратной лентой) -->
+    <div class="press-section">
+      <h3>Пресса о нас</h3>
+      <div class="press-logos">
+        <div class="press-item"><strong>vc.ru</strong> <p>Привлекли $1,7 млн</p></div>
+        <div class="press-item"><strong>Коммерсантъ</strong> <p>Готовится к экспансии</p></div>
+        <div class="press-item"><strong>Forbes</strong> <p>Взрывной рост сервиса</p></div>
+      </div>
+    </div>
+
+  </div>
+
+        <!-- Секция отзывов -->
+<div class="reviews-slider-container">
+  <div class="slider-header">
+    <h2>Отзывы о Unitiki</h2>
+    <!-- Современные кастомные стрелки управления -->
+    <div class="slider-controls">
+      <button class="slider-btn prev-btn" aria-label="Назад">←</button>
+      <button class="slider-btn next-btn" aria-label="Вперед">→</button>
+    </div>
+  </div>
+
+  <!-- Окно просмотра (скрывает то, что выходит за рамки) -->
+  <div class="slider-viewport">
+    <div class="slider-track">
+
+      <!-- Отзыв 1 -->
+      <div class="review-slide">
+        <div class="review-meta">
+          <span class="user-name">Iryna Zbarzhevetska</span>
+          <div class="stars">⭐⭐⭐⭐⭐ 5.0</div>
+        </div>
+        <p class="review-text">«Покупала билеты первый раз из Казани до Москвы. Понравился сервис. Очень все удобно...»</p>
+      </div>
+
+      <!-- Отзыв 2 -->
+      <div class="review-slide">
+        <div class="review-meta">
+          <span class="user-name">Алексей Петров</span>
+          <div class="stars">⭐⭐⭐⭐⭐ 5.0</div>
+        </div>
+        <p class="review-text">«Отличный агрегатор! Оформление заняло от силы две минуты. Автобус пришел вовремя, в салоне чисто».</p>
+      </div>
+
+      <!-- Отзыв 3 -->
+      <div class="review-slide">
+        <div class="review-meta">
+          <span class="user-name">Мария Иванова</span>
+          <div class="stars">⭐⭐⭐⭐⭐ 4.8</div>
+        </div>
+        <p class="review-text">«Техподдержка ответила моментально, когда возникли вопросы по возврату. Деньги вернули на карту за три дня».</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+    <section class="directions-section">
+  <div class="container">
+
+    <!-- Блок Направлений -->
+    <div class="directions-block">
+      <div class="directions-header">
+        <h2>Популярные рейсы</h2>
+        <!-- Переключатель вкладок -->
+        <div class="tab-controls">
+          <button class="tab-btn active" data-tab="domestic">Междугородные</button>
+          <button class="tab-btn" data-tab="international">Международные</button>
+        </div>
+      </div>
+
+      <!-- Вкладка 1: Междугородные -->
+      <div class="tab-content active" id="domestic">
+        <div class="tags-grid">
+          <a href="#" class="direction-tag"><span>Москва → Донецк</span> <strong class="price">от 4 816 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Москва → Луганск</span> <strong class="price">от 3 360 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Москва → Ростов-на-Дону</span> <strong class="price">от 2 800 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Луганск → Москва</span> <strong class="price">от 4 200 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Ростов-на-Дону → Москва</span> <strong class="price">от 2 800 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Санкт-Петербург → Москва</span> <strong class="price">от 1 848 ₽</strong></a>
+        </div>
+      </div>
+
+      <!-- Вкладка 2: Международные (скрыта по умолчанию) -->
+      <div class="tab-content" id="international">
+        <div class="tags-grid">
+          <a href="#" class="direction-tag"><span>Санкт-Петербург → Минск</span> <strong class="price">от 2 240 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Минск → Санкт-Петербург</span> <strong class="price">от 2 240 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Москва → Минск</span> <strong class="price">от 2 898 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Владикавказ → Тбилиси</span> <strong class="price">от 2 333 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Москва → Тбилиси</span> <strong class="price">от 8 120 ₽</strong></a>
+          <a href="#" class="direction-tag"><span>Тбилиси → Владикавказ</span> <strong class="price">от 2 333 ₽</strong></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Блок Информации и Помощи -->
+    <div class="info-grid">
+      <div class="info-main-card">
+        <h3>О сервисе Unitiki</h3>
+        <p>Работаем только с надежными перевозчиками. Оплата защищена шифрованием последних технологий. Доступен выбор мест в салоне автобуса.</p>
+      </div>
+      <div class="info-links">
+        <a href="#" class="info-link-card">❓ <span>Часто задаваемые вопросы</span></a>
+        <a href="#" class="info-link-card">↩️ <span>Условия возврата билетов</span></a>
+        <a href="#" class="info-link-card">🛡️ <span>Безопасность платежей</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Секция с описанием и макетом телефона -->
+<section class="about-app-section">
+  <div class="container app-grid">
+    <div class="app-text">
+      <h2>Расписание и билеты на автобус</h2>
+      <p>Unitiki — официальный сервис для быстрой покупки автобусных билетов онлайн. Узнавайте расписание и стоимость более 20 000 пригородных и международных рейсов по странам СНГ всего за пару кликов.</p>
+    </div>
+    <div class="app-mockup">
+      <!-- Здесь в ролике будет круто вставить стилизованный скриншот телефона -->
+      <div class="phone-circle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 🌐 НОВЫЙ СОВРЕМЕННЫЙ ФУТЕР -->
+<footer class="main-footer">
+  <div class="container footer-grid">
+
+    <!-- Колонка 1 (Аккордеон на мобилке) -->
+    <div class="footer-col" data-accordion>
+      <h4 class="accordion-title">Информация <span class="arrow">▼</span></h4>
+      <div class="accordion-content">
+        <a href="#">Пассажирам</a>
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Агентам и партнерам</a>
+        <a href="#">Контакты и отзывы</a>
+      </div>
+    </div>
+
+    <!-- Колонка 2 (Аккордеон на мобилке) -->
+    <div class="footer-col" data-accordion>
+      <h4 class="accordion-title">Справочник <span class="arrow">▼</span></h4>
+      <div class="accordion-content">
+        <a href="#">Автовокзалы России</a>
+        <a href="#">Расписание автобусов</a>
+        <a href="#">Все перевозчики</a>
+        <a href="#">Наш блог</a>
+      </div>
+    </div>
+
+    <!-- Колонка 3: Контакты -->
+    <div class="footer-col contacts-col">
+      <h4>Контакты</h4>
+      <a href="tel:88004443451" class="phone-link">8 (800) 444-34-51</a>
+      <p class="address">📍 Москва, Краснопролетарская 16с1</p>
+      <a href="mailto:help@unitiki.com" class="email-link">✉️ help@unitiki.com</a>
+    </div>
+
+    <!-- Колонка 4: Соцсети и статус -->
+    <div class="footer-col social-col">
+      <h4>Мы в соцсетях</h4>
+      <div class="social-icons">
+        <a href="#" class="social-icon">TG</a>
+        <a href="#" class="social-icon">YT</a>
+        <a href="#" class="social-icon">VK</a>
+      </div>
+      <div class="sk-badge">🔥 Участник Сколково</div>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Unitiki Редизайн. Все права защищены.</p>
+  </div>
+</footer>
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
